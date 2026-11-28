@@ -124,22 +124,25 @@ public class TeamRepositoryImpl implements TeamRepository {
             return List.of();
         }
         List<Player> deduplicated = new ArrayList<>();
-        Set<Long> seenExternalIds = new HashSet<>();
-        Set<String> seenNamesWithoutExternalId = new HashSet<>();
+        Set<String> seenKeys = new HashSet<>();
 
         for (Player player : players) {
-            if (player.getExternalId() != null) {
-                if (seenExternalIds.add(player.getExternalId())) {
-                    deduplicated.add(player);
-                }
-            } else {
-                String normalizedName = player.getName() == null ? null : player.getName().trim().toLowerCase(Locale.ROOT);
-                if (normalizedName == null || seenNamesWithoutExternalId.add(normalizedName)) {
-                    deduplicated.add(player);
-                }
+            Optional<String> key = deduplicationKey(player);
+            if (key.isEmpty() || seenKeys.add(key.get())) {
+                deduplicated.add(player);
             }
         }
         return deduplicated;
+    }
+
+    private Optional<String> deduplicationKey(Player player) {
+        if (player.getExternalId() != null) {
+            return Optional.of("id:" + player.getExternalId());
+        }
+        if (player.getName() == null) {
+            return Optional.empty();
+        }
+        return Optional.of("name:" + player.getName().trim().toLowerCase(Locale.ROOT));
     }
 
     private List<Player> matchSavedNewPlayers(List<Player> savedPlayers, List<Player> addedPlayers) {
