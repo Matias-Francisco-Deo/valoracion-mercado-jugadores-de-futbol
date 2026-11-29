@@ -24,7 +24,7 @@ public class PlayerJPADTO {
     @Column(name = "external_id", unique = true)
     private Long externalId;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String name;
     @Column(nullable = false, name = "current_price")
     private Double currentPrice;
@@ -121,7 +121,7 @@ public class PlayerJPADTO {
         player.setCurrentPrice(this.currentPrice);
         player.setTokens(this.tokens.stream().map(token -> token.aModelo(player)).collect(Collectors.toCollection(ArrayList::new)));
 
-        player.setPlayerGameData(this.playerGameData.aModelo(player));
+        player.setPlayerGameData(this.playerGameData != null ? this.playerGameData.aModelo(player) : null);
         player.setTeam(team);
         return player;
     }

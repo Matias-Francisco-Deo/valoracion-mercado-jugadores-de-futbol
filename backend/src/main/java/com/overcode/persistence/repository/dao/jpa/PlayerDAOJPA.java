@@ -7,9 +7,16 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
+import java.util.Optional;
+
 public interface PlayerDAOJPA extends JpaRepository<PlayerJPADTO, Long> {
 
     boolean existsByNameIgnoreCase(String name);
+
+    Optional<PlayerJPADTO> findByExternalId(Long externalId);
+
+    Optional<PlayerJPADTO> findFirstByNameIgnoreCaseAndExternalIdIsNull(String name);
 
     String FIND_BY_CLUBNAME = "(:teamName IS NULL OR unaccent(LOWER(t.name)) LIKE unaccent(CONCAT(LOWER(CAST(:teamName AS text)), '%')))";
 
@@ -43,4 +50,7 @@ public interface PlayerDAOJPA extends JpaRepository<PlayerJPADTO, Long> {
             "from player p order by p.currentPrice desc, p.id asc"
     )
     Page<PlayerJPADTO> recuperarRankingDeJugadoresPorEstrategiaActiva(Pageable pageable);
+
+    @Query(value = "SELECT * FROM players ORDER BY RANDOM() LIMIT 3", nativeQuery = true)
+    List<PlayerJPADTO> recuperar3jugadoresAlAzar();
 }
