@@ -143,7 +143,7 @@ class DailyBonusBuyE2eTest {
 
         assertEquals(HttpStatus.OK, claimRes.getStatusCode());
         assertNotNull(claimRes.getBody());
-        assertEquals(1.0, claimRes.getBody().givenBonus());
+        assertEquals(5.0, claimRes.getBody().givenBonus());
         assertEquals(1, claimRes.getBody().currentStreak());
     }
 
