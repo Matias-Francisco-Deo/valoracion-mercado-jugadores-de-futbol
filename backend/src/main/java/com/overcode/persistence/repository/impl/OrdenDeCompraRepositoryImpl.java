@@ -72,16 +72,9 @@ public class OrdenDeCompraRepositoryImpl implements OrdenDeCompraRepository {
             return List.of();
         }
         Map<Long, User> sellersCache = new HashMap<>();
-        return dao.findByPlayer_IdAndStatusAndOwner_IdNotOrderByPriceAscCreatedAtAsc(
-                playerId, OrderStatus.OPEN, buyerId, PageRequest.of(0, quantity))
+        return dao.findOpenSellOrders(playerId, OrderStatus.OPEN, buyerId, PageRequest.of(0, quantity))
                 .stream()
-                .map(dto -> {
-                    User seller = sellersCache.computeIfAbsent(
-                            dto.getOwner().getId(),
-                            id -> dto.getOwner().aModeloSinTokens()
-                    );
-                    return dto.aModelo(seller);
-                })
+                .map(dto -> dto.aModelo(sellersCache))
                 .toList();
     }
 

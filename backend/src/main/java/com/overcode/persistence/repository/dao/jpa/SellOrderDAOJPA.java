@@ -27,9 +27,19 @@ public interface SellOrderDAOJPA extends JpaRepository<OrdenDeVentaJPADTO, Long>
             OrderStatus status
     );
 
-    //trae las ordenes con estado recibido de un jugador, excluyendo al comprador
-    List<OrdenDeVentaJPADTO> findByPlayer_IdAndStatusAndOwner_IdNotOrderByPriceAscCreatedAtAsc(
-            Long playerId, OrderStatus status, Long buyerId, Pageable pageable);
+    @Query("""
+        SELECT o
+        FROM OrdenDeVentaJPADTO o
+        WHERE o.player.id = :playerId
+          AND o.status = :status
+          AND o.owner.id <> :buyerId
+        ORDER BY o.price ASC, o.createdAt ASC
+        """)
+    List<OrdenDeVentaJPADTO> findOpenSellOrders(
+            @Param("playerId") Long playerId,
+            @Param("status") OrderStatus status,
+            @Param("buyerId") Long buyerId,
+            Pageable pageable);
 
     String FILTRO_NOMBRE =
             "(:nombre IS NULL OR TRIM(:nombre) = '' " +
