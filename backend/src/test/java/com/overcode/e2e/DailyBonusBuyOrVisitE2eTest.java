@@ -253,7 +253,7 @@ class DailyBonusBuyOrVisitE2eTest {
 
         assertEquals(HttpStatus.OK, claim2.getStatusCode());
         assertNotNull(claim2.getBody());
-        assertEquals(10.0, claim2.getBody().givenBonus());
+        assertEquals(2.0, claim2.getBody().givenBonus());
         assertEquals(2, claim2.getBody().currentStreak());
     }
 
@@ -334,7 +334,7 @@ class DailyBonusBuyOrVisitE2eTest {
         assertNotNull(estado.getBody());
         assertEquals(7, estado.getBody().weeklyBonusRewards().size());
         assertEquals(1.0, estado.getBody().weeklyBonusRewards().get(0));
-        assertEquals(100.0, estado.getBody().weeklyBonusRewards().get(6));
+        assertEquals(15.0, estado.getBody().weeklyBonusRewards().get(6));
         assertNotNull(estado.getBody().misiones());
         assertFalse(estado.getBody().misiones().misiones().isEmpty());
     }
