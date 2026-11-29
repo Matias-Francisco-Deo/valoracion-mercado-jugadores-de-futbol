@@ -2,6 +2,8 @@ package com.overcode.persistence.dto.jpa;
 
 import com.overcode.model.market.orden.OrdenDeVenta;
 import com.overcode.model.market.orden.OrderStatus;
+import com.overcode.model.player.Player;
+import com.overcode.model.token.Token;
 import com.overcode.model.user.User;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -9,6 +11,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Map;
 
 @Entity
 @Table(name = "sell_orders", indexes = {
@@ -60,7 +64,27 @@ public class OrdenDeVentaJPADTO {
     }
 
     public OrdenDeVenta aModelo(User seller) {
-        return new OrdenDeVenta(id, seller, player.aModelo(), token.aModelo(), price, status, createdAt);
+        Player jugador = aModeloJugadorLiviano();
+        Token tokenVendido = new Token(token.getId(), null, jugador);
+        return new OrdenDeVenta(id, seller, jugador, tokenVendido, price, status, createdAt);
+    }
+
+    public OrdenDeVenta aModelo(Map<Long, User> sellersCache) {
+        User seller = sellersCache.computeIfAbsent(
+                owner.getId(),
+                id -> owner.aModeloSinTokens()
+        );
+        return aModelo(seller);
+    }
+
+    //solo los datos que usan la compra y el guardado posterior, sin tokens, equipo ni estadisticas
+    private Player aModeloJugadorLiviano() {
+        Player jugador = new Player(player.getId());
+        jugador.setExternalId(player.getExternalId());
+        jugador.setName(player.getName());
+        jugador.setCurrentPrice(player.getCurrentPrice());
+        jugador.setTokens(new ArrayList<>());
+        return jugador;
     }
 
     public static OrdenDeVentaJPADTO desdeModelo(OrdenDeVenta modelo) {
