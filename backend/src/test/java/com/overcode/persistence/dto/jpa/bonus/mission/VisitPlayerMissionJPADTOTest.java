@@ -2,12 +2,14 @@ package com.overcode.persistence.dto.jpa.bonus.mission;
 
 import com.overcode.model.bonus.mission.VisitPlayerDailyBonusMission;
 import com.overcode.model.player.Player;
+import com.overcode.model.user.User;
 import com.overcode.persistence.dto.jpa.PlayerJPADTO;
 import com.overcode.persistence.dto.jpa.TeamJPADTO;
 import com.overcode.persistence.dto.jpa.TokenJPADTO;
 import com.overcode.persistence.dto.jpa.UserJPADTO;
 import com.overcode.persistence.dto.jpa.bonus.UserDailyBonusJPADTO;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.ThrowingSupplier;
 
 import java.util.List;
 
@@ -91,9 +93,7 @@ class VisitPlayerMissionJPADTOTest {
         mission.setVisit3PlayersMission(visits);
         bonus.setActiveMission(mission);
 
-        var mapped = assertDoesNotThrow(() -> {
-            return buyer.aModelo();
-        });
+        var mapped = assertDoesNotThrow((ThrowingSupplier<User>) buyer::aModelo);
 
         assertEquals(1L, mapped.getId());
         assertEquals(100.0, mapped.getCreditBalance());

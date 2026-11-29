@@ -72,7 +72,7 @@ public class OrdenDeVentaJPADTO {
     public OrdenDeVenta aModelo(Map<Long, User> sellersCache) {
         User seller = sellersCache.computeIfAbsent(
                 owner.getId(),
-                id -> owner.aModeloSinTokens()
+                sellerId -> owner.aModeloSinTokens()
         );
         return aModelo(seller);
     }

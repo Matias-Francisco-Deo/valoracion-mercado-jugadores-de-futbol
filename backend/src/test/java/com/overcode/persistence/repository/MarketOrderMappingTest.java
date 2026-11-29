@@ -1,6 +1,7 @@
 package com.overcode.persistence.repository;
 
 import com.overcode.model.bonus.UserDailyBonus;
+import com.overcode.model.market.orden.Orden;
 import com.overcode.model.market.orden.OrdenDeVenta;
 import com.overcode.model.market.orden.OrderStatus;
 import com.overcode.model.market.transaction.TransaccionFinanciera;
@@ -115,7 +116,7 @@ class MarketOrderMappingTest {
 
         List<OrdenDeVenta> selected = new OrdenDeCompraRepositoryImpl(dao).findOpenSellOrders(10L, 1L, 3);
 
-        assertEquals(List.of(1L, 2L, 3L), selected.stream().map(o -> o.getId()).toList());
+        assertEquals(List.of(1L, 2L, 3L), selected.stream().map(Orden::getId).toList());
         assertSame(selected.get(0).getOwner(), selected.get(2).getOwner());
         assertNotSame(selected.get(0).getOwner(), selected.get(1).getOwner());
         assertEquals(2L, selected.get(0).getOwner().getId());
