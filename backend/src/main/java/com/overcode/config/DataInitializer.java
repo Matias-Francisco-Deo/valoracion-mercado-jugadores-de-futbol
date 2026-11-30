@@ -44,7 +44,7 @@ public class DataInitializer {
 
     private void inicializarConfiguracion() {
 
-        DailyBonusRewards rewardsBase = new DailyBonusRewards(List.of(1.0, 2.0, 2.0, 5.0, 5.0, 10.0, 15.0));
+        DailyBonusRewards rewardsBase = new DailyBonusRewards(List.of(5.0, 10.0, 20.0, 25.0, 40.0, 75.0, 100.0));
 
         DailyBonusMission baseMision = dailyBonusService.crearNuevaMision();
 

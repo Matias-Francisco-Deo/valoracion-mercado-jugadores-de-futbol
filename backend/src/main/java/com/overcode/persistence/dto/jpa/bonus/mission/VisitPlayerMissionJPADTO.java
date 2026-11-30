@@ -2,6 +2,7 @@ package com.overcode.persistence.dto.jpa.bonus.mission;
 
 import com.overcode.model.bonus.mission.DailyBonusMission;
 import com.overcode.model.bonus.mission.VisitPlayerDailyBonusMission;
+import com.overcode.model.player.Player;
 import com.overcode.persistence.dto.jpa.PlayerJPADTO;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -20,6 +21,9 @@ public class VisitPlayerMissionJPADTO extends DailyBonusMissionJPADTO {
 
     @Override
     public DailyBonusMission instanciarMision() {
-        return new VisitPlayerDailyBonusMission(targetPlayer.aModelo());
+        // The mission needs identity and name, not the token-owner-mission graph.
+        Player player = new Player(targetPlayer.getId());
+        player.setName(targetPlayer.getName());
+        return new VisitPlayerDailyBonusMission(player);
     }
 }
